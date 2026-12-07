@@ -1,6 +1,10 @@
 # Claude Code local settings (machine-specific)
 .claude/settings.local.json
 
+# Local config initialized from the tracked .example files
+/commands.ps1
+/explorer-aliases.json
+
 # Windows Explorer metadata
 Thumbs.db
 desktop.ini

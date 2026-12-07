@@ -3,6 +3,9 @@
     Installs this repo's File Explorer address bar aliases for the current user.
 
 .DESCRIPTION
+    On first install, explorer-aliases.json.example is copied to the ignored
+    explorer-aliases.json for local customization. Existing config is preserved.
+
     explorer-aliases.json maps short names to executable paths. The file is read
     on each install or check; it is not needed when launching an installed alias.
     Environment variables are expanded, and relative paths use the config folder.
@@ -69,6 +72,20 @@ if ($Remove) {
     }
     Write-Host 'All managed Explorer aliases have been removed.'
     return
+}
+
+if (-not (Test-Path -LiteralPath $ConfigPath)) {
+    if ($Check) {
+        Write-Warning "Local alias config is missing: $ConfigPath"
+        Write-Host 'Run install-explorer-aliases.ps1 to initialize it from the .example file.'
+        exit 1
+    }
+    $examplePath = "$ConfigPath.example"
+    if (-not (Test-Path -LiteralPath $examplePath)) {
+        throw "Alias config example not found: $examplePath"
+    }
+    Copy-Item -LiteralPath $examplePath -Destination $ConfigPath
+    Write-Host "Initialized local alias config: $ConfigPath"
 }
 
 $configFile = (Resolve-Path -LiteralPath $ConfigPath).ProviderPath
